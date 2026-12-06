@@ -1,0 +1,46 @@
+// Printing a component tree once, inline, as command output: the layout
+// and widgets of a full-screen app, without the event loop.
+use cli::screen::buffer;
+use cli::screen::render_lines;
+use cli::color::ColorLevel;
+use tui::node::Node;
+use tui::node::ctx;
+use tui::node::set_current;
+use tui::canvas::frame;
+use tui::canvas::canvas;
+use tui::geom::size;
+use tui::app::paint;
+
+/// The rows `root` takes when laid out `cols` wide (its measured height,
+/// at least 1).
+fn height_of(Node root, int cols) -> int {
+    let h = root.measure(size(cols, 10000)).h;
+    if h < 1 {
+        return 1;
+    }
+    return h;
+}
+
+/// `root` laid out `cols` wide, as tall as it measures, and painted into
+/// lines of text for printing (see `cli::screen::render_lines`): styled at
+/// `level`, plain with `ColorLevel::None`. Timers, focus and input do not
+/// apply.
+///
+/// # Examples
+///
+/// ```
+/// use tui::print::render_inline;
+/// use tui::widgets::layout::block;
+/// use tui::widgets::text::text;
+/// use cli::color::ColorLevel;
+/// # use tests::assert;
+/// let out = render_inline(block("Status", text("all good")), 20, ColorLevel::None);
+/// assert!(out == "┌ Status ──────────┐\n│all good          │\n└──────────────────┘\n");
+/// ```
+fn render_inline(Node root, int cols, ColorLevel level) -> string {
+    let rows = height_of(root, cols);
+    let f = frame(buffer(cols, rows));
+    set_current(ctx());
+    paint(root, canvas(f));
+    return render_lines(f.buf, level);
+}

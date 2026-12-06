@@ -1,0 +1,27 @@
+use tests::assert;
+use text::Searchable;
+use tui::print::render_inline;
+use tui::widgets::layout::block;
+use tui::widgets::layout::column;
+use tui::widgets::text::text;
+use cli::color::ColorLevel;
+
+test("render_inline stacks panels at their measured height") {
+    let out = render_inline(
+        column([block("A", text("one")), block("B", text("two"))]),
+        12,
+        ColorLevel::None,
+    );
+    let lines = out.split("\n");
+    // Two 3-row blocks, then the trailing newline's empty piece.
+    assert!(lines.len() == 7, out);
+    assert!(lines[1] == "│one       │", lines[1]);
+    assert!(lines[4] == "│two       │", lines[4]);
+}
+
+test("render_inline styles only above ColorLevel::None") {
+    let plain = render_inline(block("A", text("x")), 8, ColorLevel::None);
+    assert!(plain.contains("\e[") == false, "no escapes when plain");
+    let styled = render_inline(block("A", text("x")), 8, ColorLevel::Basic);
+    assert!(styled.contains("x"), "content kept");
+}
