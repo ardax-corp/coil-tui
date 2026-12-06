@@ -54,6 +54,7 @@ There are no tags yet, so pin a commit with `--rev`. spool also fetches the `cli
 | `tui::app` | `App`: layout and paint, event routing, focus, layers, timers, key bindings |
 | `tui::run` | the terminal loop (alternate screen, raw mode, mouse, paste) |
 | `tui::testing` | headless `Harness`: send keys, text, clicks and time; read the screen as text |
+| `tui::print` | `render_inline`: lay a tree out once and print it as command output, no event loop |
 | `tui::layout`, `tui::geom`, `tui::canvas` | constraint solver, rects, clipped drawing |
 | `tui::theme` | `Theme`, the named styles widgets draw with, and `default_theme` |
 | `tui::widgets::layout` | `row`, `column`, `flex`, `stack`, `block`, `pad`, `center`, `align`, `spacer` |
