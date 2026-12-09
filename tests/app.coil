@@ -1,5 +1,6 @@
 use tests::assert;
 use cell::Ref;
+use text::Searchable;
 use tui::node::Component;
 use tui::node::Node;
 use tui::node::Ctx;
