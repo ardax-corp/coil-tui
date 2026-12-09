@@ -157,6 +157,7 @@ impl Component for Scroll {
 /// use tui::widgets::scroll::scroll;
 /// use tui::widgets::text::text;
 /// # use tests::assert;
+/// # use text::Searchable;
 /// let h = harness(scroll(text("1\n2\n3\n4\n5")), 4, 2);
 /// assert!(h.row(0).starts_with("1"));
 /// h.key("pagedown");
